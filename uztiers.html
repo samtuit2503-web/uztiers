@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UZTIERS</title>
+<style>
+:root{
+  --bg:#0b0e14;
+  --panel:#141923;
+  --panel2:#1a212e;
+  --border:#242c3a;
+  --text:#e8ecf4;
+  --muted:#7c879c;
+  --gold:#e0a934;
+  --gold2:#caa44a;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:radial-gradient(circle at 20% -10%, #161d2c 0%, var(--bg) 45%);
+  color:var(--text);
+  font-family:'Segoe UI', Inter, Arial, sans-serif;
+  min-height:100vh;
+}
+.wrap{max-width:1700px;margin:0 auto;padding:28px 30px 80px;}
+
+/* HEADER */
+header{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;flex-wrap:wrap;gap:14px;}
+.logo{font-size:28px;font-weight:900;letter-spacing:1px;font-style:italic;
+  background:linear-gradient(90deg,#7ee07e,#e0a934 55%,#e06f34);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 30px rgba(224,169,52,0.15);
+}
+nav{display:flex;align-items:center;gap:28px;}
+nav a{color:var(--muted);text-decoration:none;font-size:14.5px;display:flex;align-items:center;gap:7px;font-weight:500;transition:color .15s;}
+nav a:hover, nav a.active{color:var(--text);}
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--border);
+  border-radius:9px;padding:9px 14px;color:var(--muted);font-size:13.5px;min-width:230px;}
+.searchbox input{background:none;border:none;outline:none;color:var(--text);font-size:13.5px;width:100%;}
+.searchbox kbd{background:#222a38;border-radius:4px;padding:1px 6px;font-size:11px;color:var(--muted);}
+
+/* TABS */
+.tabs{display:flex;gap:8px;flex-wrap:nowrap;margin-bottom:22px;overflow-x:auto;padding-bottom:2px;}
+.tab{
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:14px 14px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;
+  cursor:pointer;min-width:90px;flex:1 1 0;transition:all .15s;
+}
+.tab .ic{display:flex;align-items:center;justify-content:center;height:26px;}
+.tab span{font-size:13px;color:var(--muted);font-weight:600;}
+.tab:hover{border-color:#3a4458;}
+.tab.active{background:linear-gradient(180deg,#1b2230,#161c27);border-color:var(--gold);box-shadow:0 0 0 1px rgba(224,169,52,.25);}
+.tab.active span{color:var(--text);}
+
+/* PANEL CARD */
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.panel-top{display:flex;justify-content:flex-end;align-items:center;padding:18px 22px 0;gap:12px;}
+.btn{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:9px;
+  font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;}
+.btn:hover{border-color:#3a4458;}
+.server-ip{background:linear-gradient(135deg,#3a1d4a,#5a2a6e);border-radius:9px;padding:8px 14px;font-size:12px;display:flex;align-items:center;gap:10px;}
+.server-ip b{font-size:13px;}
+
+/* LIST */
+.list{padding:20px 22px 26px;}
+.row-head{display:grid;grid-template-columns:60px 1fr 90px 360px;padding:6px 14px 14px;color:var(--muted);
+  font-size:11.5px;letter-spacing:1px;font-weight:700;}
+.row{display:grid;grid-template-columns:60px 1fr 90px 360px;align-items:center;
+  background:var(--panel2);border-radius:10px;padding:10px 14px;margin-bottom:10px;border:1px solid transparent;
+  transition:all .15s; cursor:pointer;}
+.row:hover{border-color:var(--gold);background:#1f2632;transform:translateX(3px);box-shadow:0 4px 16px rgba(0,0,0,.25);}
+.rank{font-style:italic;font-weight:900;font-size:20px;width:46px;height:46px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;margin-right:10px;color:#1c1c1c;}
+.rank-cell{display:flex;align-items:center;}
+.rank.r1{background:linear-gradient(135deg,#f3cf63,#caa030);}
+.rank.r2{background:linear-gradient(135deg,#cfd6e0,#9aa6b8);}
+.rank.r3{background:linear-gradient(135deg,#e6a96a,#b5713a);}
+.rank.other{background:#2a3240;color:#aab4c4;}
+.player{display:flex;align-items:center;gap:14px;}
+.skinhead{width:42px;height:42px;border-radius:7px;overflow:hidden;background:#2a3240;image-rendering:pixelated;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.skinhead img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;}
+.pname{font-weight:700;font-size:15.5px;}
+.pmeta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-top:2px;}
+.diamond{color:#e08fd0;font-size:10px;}
+.points{color:var(--gold2);}
+.region{font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:6px;text-align:center;width:fit-content;
+  background:rgba(91,140,255,.15);color:#8fb0ff;border:1px solid rgba(91,140,255,.35);}
+.tiers{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+.tierbadge{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;transition:transform .12s;}
+.tierbadge:hover{transform:scale(1.12);}
+.tierbadge .ico{width:24px;height:24px;border-radius:50%;background:#222a38;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid var(--border);}
+.tierbadge .lbl{font-size:9.5px;font-weight:800;}
+.HT1,.LT1{color:#e0a934;}
+.HT2,.LT2{color:#9fb6ff;}
+.HT3,.LT3{color:#d98c4a;}
+.HT4,.LT4{color:#8a9bb0;}
+.HT5,.LT5{color:#6b7484;}
+
+/* EMPTY STATE */
+.empty{padding:90px 20px;text-align:center;color:var(--muted);}
+.empty .big{font-size:48px;margin-bottom:14px;}
+.empty h3{color:var(--text);font-size:20px;margin:0 0 8px;}
+.empty p{font-size:14px;max-width:420px;margin:0 auto;}
+
+/* MODALS */
+.overlay{position:fixed;inset:0;background:rgba(6,8,13,.78);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:16px;width:100%;max-width:420px;padding:30px;position:relative;}
+.modal h2{margin:0 0 6px;font-size:20px;}
+.modal p.sub{color:var(--muted);font-size:13px;margin:0 0 22px;}
+.modal .close{position:absolute;top:18px;right:20px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;}
+
+/* PROFILE MODAL */
+.profile-modal{max-width:400px;padding:34px 30px;}
+.profile-center{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.avatar-ring{width:120px;height:120px;border-radius:50%;border:3px solid var(--gold);overflow:hidden;
+  background:#2a3240;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 0 30px rgba(224,169,52,.15);}
+.avatar-ring img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;}
+.profile-center h2{margin:0 0 14px;font-size:24px;}
+.badge-pill{background:linear-gradient(135deg,#3a3014,#4a3a18);border:1px solid #6b5420;color:var(--gold);
+  padding:8px 18px;border-radius:30px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.region-plain{color:var(--muted);font-size:14px;margin-bottom:14px;}
+.namemc-btn{background:var(--panel2);border:1px solid var(--border);color:var(--text);text-decoration:none;
+  padding:8px 16px;border-radius:9px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:30px;}
+.section-label{align-self:flex-start;color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:1px;margin-bottom:10px;}
+.position-row{width:100%;display:flex;align-items:center;background:var(--panel2);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;margin-bottom:26px;}
+.position-row .rnk{background:linear-gradient(135deg,#f3cf63,#caa030);color:#201400;font-style:italic;font-weight:900;
+  font-size:19px;padding:13px 20px;clip-path:polygon(0 0,100% 0,92% 100%,0% 100%);min-width:64px;text-align:center;}
+.position-row .pinfo{display:flex;align-items:center;gap:10px;padding:0 16px;font-weight:800;font-size:15px;}
+.position-row .pinfo .pts{color:var(--muted);font-weight:600;font-size:13.5px;}
+.tiers-row{width:100%;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--panel2);
+  border:1px solid var(--border);border-radius:10px;padding:14px;}
+
+.toast{position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%);background:var(--panel2);border:1px solid var(--border);
+  padding:12px 20px;border-radius:10px;font-size:13.5px;z-index:200;opacity:0;transition:opacity .25s;pointer-events:none;}
+.toast.show{opacity:1;}
+
+@media(max-width:880px){
+  .row-head,.row{grid-template-columns:46px 1fr 70px;}
+  .tiers{display:none;}
+}
+
+/* TIER COLUMNS (gamemode view) */
+.tier-columns{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:18px 18px 24px;}
+.tc-col{border:1px solid;border-radius:12px;overflow:hidden;}
+.tc-head{font-size:15px;font-weight:800;padding:14px 12px;text-align:center;border-bottom:1px solid;letter-spacing:.3px;}
+.tc-row{display:flex;align-items:center;gap:9px;padding:9px 12px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04);transition:background .12s;}
+.tc-row:hover{background:rgba(255,255,255,.06);}
+.tc-row:last-child{border-bottom:none;}
+.tc-ht{opacity:1;background:rgba(255,255,255,.07);}
+.tc-lt{opacity:1;background:transparent;color:rgba(255,255,255,.45);}
+.tc-lt .tc-name{color:rgba(255,255,255,.45);}
+.tc-img{width:26px;height:26px;border-radius:4px;image-rendering:pixelated;flex-shrink:0;}
+.tc-name{flex:1;font-size:13.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tc-chevron{display:flex;align-items:center;flex-shrink:0;}
+.tc-tier-lbl{font-size:10px;font-weight:800;flex-shrink:0;}
+.tc-empty{padding:16px;text-align:center;color:var(--muted);font-size:13px;}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media(max-width:700px){
+  .wrap{padding:14px 12px 80px;}
+
+  /* Header */
+  header{flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:12px;}
+  .logo{font-size:22px;}
+  nav{gap:16px;}
+  nav a{font-size:13px;}
+  .searchbox{width:100%;min-width:unset;padding:8px 12px;}
+
+  /* Tabs */
+  .tabs{gap:5px;margin-bottom:14px;}
+  .tab{min-width:64px;padding:10px 8px 8px;gap:5px;border-radius:10px;}
+  .tab .ic svg{width:18px;height:18px;}
+  .tab span{font-size:11px;}
+
+  /* Panel */
+  .panel-top{flex-wrap:wrap;gap:8px;padding:12px 12px 0;}
+  .server-ip{font-size:11px;padding:6px 10px;}
+  .server-ip b{font-size:12px;}
+  .btn{padding:7px 12px;font-size:12px;}
+
+  /* List */
+  .list{padding:12px 10px 16px;}
+  .row-head{display:none;}
+  .row{
+    grid-template-columns:48px 1fr auto;
+    grid-template-rows:auto;
+    padding:10px 10px;
+    gap:0 10px;
+  }
+  .row > div:nth-child(4){display:none;} /* hide tiers column, shown in profile */
+  .rank{width:36px;height:36px;font-size:15px;}
+  .skinhead{width:36px;height:36px;border-radius:6px;}
+  .pname{font-size:13.5px;}
+  .pmeta{font-size:11px;}
+  .region{font-size:10px;padding:3px 7px;}
+
+  /* Profile modal */
+  .profile-modal{padding:24px 18px;max-width:100%;}
+  .avatar-ring{width:90px;height:90px;}
+  .profile-center h2{font-size:20px;}
+  .badge-pill{font-size:13px;padding:7px 14px;}
+  .namemc-btn{font-size:12px;padding:7px 13px;}
+  .position-row .rnk{font-size:16px;padding:12px 14px;min-width:52px;}
+  .position-row .pinfo{font-size:13px;gap:7px;}
+  .position-row .pinfo .pts{font-size:12px;}
+  .tiers-row{gap:6px;padding:10px;}
+  .tierbadge .ico{width:22px;height:22px;}
+  .tierbadge .lbl{font-size:9px;}
+  .section-label{font-size:11.5px;}
+
+  /* Tier columns on mobile */
+  .tier-columns{grid-template-columns:1fr 1fr;gap:7px;padding:10px 10px 18px;}
+  .tc-head{font-size:12px;padding:9px 8px;}
+  .tc-name{font-size:12px;}
+  .tc-img{width:22px;height:22px;}
+
+  /* Overlay */
+  .overlay{padding:10px;}
+  .modal{padding:22px 16px;}
+}
+
+@media(max-width:400px){
+  .tabs{gap:4px;}
+  .tab{min-width:56px;padding:9px 6px 7px;}
+  .tab span{font-size:10px;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="logo">UZTIERS</div>
+    <nav>
+      <a href="#" class="active">⌂ Bosh sahifa</a>
+      <a href="https://discord.gg/PAa4pgNv" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.032.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+        Discord
+      </a>
+    </nav>
+    <div class="searchbox">🔍 <input id="searchInput" placeholder="O'yinchini qidirish..."> <kbd>/</kbd></div>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="panel">
+    <div class="panel-top">
+      <div class="server-ip">🛡️ <div><b id="ipline">SERVER IP</b><div style="font-size:11px;opacity:.8" id="ipval">ht-1.ru</div></div></div>
+      <button class="btn" onclick="openInfo()">ⓘ Ma'lumot</button>
+    </div>
+    <div class="list" id="listContainer"></div>
+  </div>
+</div>
+
+<!-- Info modal -->
+<div class="overlay" id="infoOverlay" style="display:none;">
+  <div class="modal">
+    <button class="close" onclick="closeModal('infoOverlay')">×</button>
+    <h2>UZTIERS haqida</h2>
+    <p class="sub" style="line-height:1.6">
+      UZTIERS — o'zbek Minecraft PvP hamjamiyati uchun reyting tizimi. Har bir o'yinchi turli kategoriyalarda
+      (Vanilla, UHC, Pot, SMP, Sword, Axe, Mace va boshqalar) o'z mahoratiga ko'ra tierlarga ajratiladi va
+      umumiy reytingda joylashadi.
+    </p>
+  </div>
+</div>
+
+<!-- Player profile modal -->
+<div class="overlay" id="profileOverlay" style="display:none;">
+  <div class="modal profile-modal">
+    <button class="close" onclick="closeModal('profileOverlay')">×</button>
+    <div class="profile-center">
+      <div class="avatar-ring" id="avatarRing">
+        <img id="profAvatarImg" src="" alt="">
+      </div>
+      <h2 id="profName">-</h2>
+      <div class="badge-pill" id="profBadge">Combat Master</div>
+      <div class="region-plain" id="profRegion">Toshkent</div>
+      <a href="#" target="_blank" id="profNameMC" class="namemc-btn">𝗇 NameMC ↗</a>
+
+      <div class="section-label">POSITION</div>
+      <div class="position-row" id="profPositionRow"></div>
+
+      <div class="section-label">TIERS</div>
+      <div class="tiers-row" id="profTiers"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   O'YINCHILARNI SHU YERDA QO'SHASIZ / TAHRIRLAYSIZ / O'CHIRASIZ
+   ---------------------------------------------------------------------
+   Har bir o'yinchi quyidagi formatda bo'lishi kerak. Yangi o'yinchi
+   qo'shish uchun pastdagi ro'yxatga vergul bilan ajratib qo'shing.
+
+   Tier qiymatlari: "Yo'q","LT5","HT5","LT4","HT4","LT3","HT3","LT2","HT2","LT1","HT1"
+   (Yo'q = o'sha kategoriyada tier yo'q, ko'rsatilmaydi)
+
+   region: Toshkent, Andijon, Farg'ona, Namangan, Samarqand, Buxoro,
+           Xorazm, Navoiy, Qashqadaryo, Surxondaryo, Jizzax, Sirdaryo,
+           Qoraqalpog'iston (yoki o'zingiz xohlagan nom)
+
+   skin: PNG skin rasmini "data:image/png;base64,...." formatida joylashtiring
+         (https://base64.guru/converter/encode/image kabi saytda PNG faylni
+         base64'ga aylantirib, shu yerga qo'yasiz). Bo'sh qoldirsangiz
+         standart Steve skin ishlatiladi.
+   ===================================================================== */
+const PLAYERS = [
+  {
+    id: "player1",
+    name: "DrackyNotPrime",
+    region: "Samarqand",
+    skin: "",
+    headOnly: "data:image/png;base64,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",
+    tiers: {
+      Vanilla: "LT2",
+      UHC: "HT4",
+      Pot: "HT3",
+      NethOP: "HT3",
+      SMP: "LT3",
+      Sword: "HT2",
+      Axe: "HT4",
+      Mace: "HT3"
+    }
+  }
+  ,{
+    id: "player2",
+    name: "Kharvex",
+    region: "Farg'ona",
+    skin: "",
+    headOnly: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAACXElEQVR4nO3dsS6DURiA4Q9NNLo0BpGYLEY6mmpjIJEYLCIuwBW4AiOTO+hs0b0xlamDxC2w1UB+E3egTb6T+nnfZ+7/9fjz5iznpOZe7q6/oiaazd9eQUSzXYNFRMT4pZrJ98zP5FtUWwYAZwBwBgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAZwBwjVKD2qv5c/RqPJsz8B91OmXmjEapx0u8z2nuFLgDwBkAnAHAGQCcAcAZAJwBwBkAnAHAGQCcAcAZAJwBwBkAXKPEsWNElDlGHQzzM+oi+z6Sx8kR0x0puwPAGQCcAcAZAJwBwBkAnAHAGQCcAcAZAJwBwBkAnAHAGQCcAcAZAJwBwBX7gYh/o8BNnL/EHQDOAOAMAM4A4AwAzgDgDADOAOAMAM4A4AwAzgDgDADOAOAMAM4A4AwArtyNoAI3aXbPr1LPP9z20mv4/HhKz4iI6J5cpp6/710UWcck7gBwBgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAZwBwBgBnAHCNalwVGTT8bKVnHJ9u5ga0ltNrWGx10zMiIo5P+6nnB68L6TVsL75P/Iw7AJwBwBkAnAHAGQCcAcAZAJwBwBkAnAHAGQCcAcAZAJwBwBkAnAHAGQBcoypzISj29s/SMzbW3nIDltrpNZRydLCTen59K/8+X/s3Ez/jDgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAV+5/Bj0/pkesrxwWWEg9pP+WAu9zGu4AcAYAZwBwBgBnAHAGAGcAcAYA9w1yCjZuSLnE7QAAAABJRU5ErkJggg==",
+    tiers: {
+      Vanilla: "HT5",
+      UHC: "LT4",
+      Pot: "Yo'q",
+      NethOP: "HT4",
+      SMP: "Yo'q",
+      Sword: "LT2",
+      Axe: "Yo'q",
+      Mace: "LT3"
+    }
+  }
+  ,{
+    id: "player3",
+    name: "ItzKaleo",
+    region: "Samarqand",
+    skin: "",
+    headOnly: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFG0lEQVR4nO2dyU7jTBSF7RDmSYghDEFCDGIQEuIFEGsW7HgKHqT7LXgTFt1igxASSxYskBgEv34gzDQk6U3n+pp24eskoLTP+VYnscsVl45uzRU/n8+XvT8Ui8WK9G5ubkS/vLx4SfCdHz6g7PyQIj4oDEM5+aGb/EjZlGkWPT60ILqnc1ClDco3E58tSTM0ADhZ14VyuRypLdQazZPm9+8QvJfv+65LxvSZqK893ysFX4eeGV19MAKAQwOAQwOA42wDkEbE2qe2wwgADg0ADquAhicI+391HesAIwA4NAA4NAA4DdMGSO/wbzTv39ddv+sh+fjnlkrBjG7h4T/Rv96eIu9nBACHBgDnU6oAtHBeD2xlFn9PsRzMBv5fOBHtqmIYAcChAcChAcChAcChAcChAcChAcChAcChAcChAcChAcChAcChAcAxzQZydi+9MAKAQwOAQwOAQwOAQwOAQwOAQwOAQwOAQwOAQwOAQwOAQwOAQwOAQwOAQwOAQwOA0zAnhJD6E17IE72ohxEAHBoAHBoAHLYBUk38CWOMAODQAODQAODQAODQAODQAODQAODQAODQAOCkbiTwM/5Xx0Uats0zAoBDA4BDA4CTijZAJhP4OJv9uld6e3sTXSqVPrizcWEEAIcGACcVVYDu+unq4Cvz/VdhBACHBgCHBgCHBgCHBgCHBgCnbt3A9vZ20fl8XnRbW5sp/e3treiTk+AvT4vFYtTtIebm5kSvrKyY8quwv78v+uDgIFHapOhRSl1Gnud53d3dsekfHx9Fn56ein5+fq76NzECgEMDgEMDgJPVq1pc2kJLS4vo4eFh0Za6zfM87+LiQvTZ2ZloSxtgdHRU9Orqqim/CldXV6I/uw3Q1NQkenBwMHTt/ecoCoWC6MvLS9FsA5CqoQHAyeoQawm3JF0wAoBDA4CTdbX207DmncTDCAAODQAODQBO3WYD9ShXZ2en6J6eHlP6u7u7yGdZuqZ6lk2PSFro6uoS3d/fnyitHpnTM3UuXGXkebZy0vsQ9LNqgREAHBoAHGcVoNe8W9a/68mMjY0N0ZOTk6Yfsru7K/r4+Fj0/f19bNqxsTHRi4uLpvwqDAwMiF5bW0uUdmtrS/TOzk7s/X19faLX19dD15aXl2PTHx4eij46OhKtqyKNpSvPCAAODQAODQBO3bqBulszPz8vemFhwZT++vpadEdHh+jX19fYtHrRiWVhhWZoaEh00r1+29vbovf29mLv12U0MzMTumZpA2j0ItxaYAQAhwYAhwYAhwYAhwYAhwYAhwYAhwYAhwYAJzQSqBdWTExMiLYsspiamhJt3RKu0Qsz9CiZZTZQb0X7SkZGRkTrLeou9Gygfl8reoR0enpatB7B1AdW6m32hUKw/V7DCAAODQAODQCOn8vlZNmIrqM2NzdFLy0txT5Iz06Nj4+LtrYHdF1/fn4u2rIoVP/uXC5nyq9CLaeM6m3sejbThW5j6faD59naBE9PT6J1/a63h+ty/Pbtu+ifP39EPpMRABwaAJxQN7C5uVm0XsxpqQI01ewr1Is6ent7q84v6bn9tRz4rE8m0drC+zKylJmuZmdnZyPv0QtEw+UY/Z6MAODQAODQAOA4F4Wm+XyANPzRQ71gBACHBgCHp4SBwwgADg0ADg0ATlYPnepZJX1wsqVtoI8saW1tFV3N//glTZP0kOtwN1Cfg5Ao25qotZvt6so+PARH1eh9lXrGVMMIAA4NAM5vfDo5hzZ4Y74AAAAASUVORK5CYII=",
+    tiers: {
+      Vanilla: "HT5",
+      UHC: "HT5",
+      Pot: "LT4",
+      NethOP: "LT3",
+      SMP: "HT5",
+      Sword: "LT3",
+      Axe: "LT4",
+      Mace: "LT4"
+    }
+  }
+  ,{
+    id: "player4",
+    name: "Evil_sp_ce01",
+    region: "Toshkent",
+    skin: "",
+    tiers: {
+      Vanilla: "HT5",
+      UHC: "Yo'q",
+      Pot: "HT4",
+      NethOP: "Yo'q",
+      SMP: "Yo'q",
+      Sword: "LT3",
+      Axe: "LT3",
+      Mace: "LT3"
+    }
+  }
+  ,{
+    id: "player5",
+    name: "InfuralMC",
+    badge: "Rookie",
+    region: "Jizzax",
+    skin: "",
+    headOnly: "data:image/png;base64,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",
+    tiers: {
+      Vanilla: "Yo'q",
+      UHC: "Yo'q",
+      Pot: "Yo'q",
+      NethOP: "Yo'q",
+      SMP: "Yo'q",
+      Sword: "Yo'q",
+      Axe: "Yo'q",
+      Mace: "HT2"
+    }
+  }
+];
+/* ===================================================================== */
+
+/* ---------------- CONFIG (bu qismni o'zgartirish shart emas) ---------------- */
+const CATEGORIES = ["Vanilla","UHC","Pot","NethOP","SMP","Sword","Axe","Mace"];
+const ICON_VANILLA = `<svg viewBox="0 0 24 24" width="23" height="23"><path d="M12 2 L20 7 L20 17 L12 22 L4 17 L4 7 Z" fill="none" stroke="#e8ebf2" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7 L16 11 L12 17 L8 11 Z" fill="#a76ef0"/></svg>`;
+const ICON_UHC = `<svg viewBox="0 0 24 24" width="23" height="23"><path d="M12 20.5s-7-4.4-9.3-8.6C1 8.2 3.1 4.6 6.6 4.6c2 0 3.7 1.1 5.4 3.3 1.7-2.2 3.4-3.3 5.4-3.3 3.5 0 5.6 3.6 3.9 7.3-2.3 4.2-9.3 8.6-9.3 8.6Z" fill="#e8493d"/></svg>`;
+const ICON_POT = `<svg viewBox="0 0 24 24" width="23" height="23"><rect x="10" y="2" width="4" height="2.6" rx="0.8" fill="#cfa064"/><path d="M10 4.6v2.6l-3.3 6.4a2 2 0 0 0-.2 1.7l1.3 3.6A2 2 0 0 0 9.7 20h4.6a2 2 0 0 0 1.9-1.4l1.2-3.6a2 2 0 0 0-.2-1.6L14 7.2V4.6Z" fill="none" stroke="#e8ebf2" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.6 14.5h8.8l-.9 2.7a1.6 1.6 0 0 1-1.5 1.1H10a1.6 1.6 0 0 1-1.5-1.1Z" fill="#e23b3b"/></svg>`;
+const ICON_NETHOP = `<svg viewBox="0 0 24 24" width="23" height="23"><circle cx="7.3" cy="6.6" r="2.3" fill="#9568d8"/><circle cx="16.7" cy="6.6" r="2.3" fill="#9568d8"/><rect x="4.8" y="6.5" width="14.4" height="13" rx="6.2" fill="#9568d8"/><ellipse cx="9.2" cy="12.3" rx="1.5" ry="2" fill="#2c2140"/><ellipse cx="14.8" cy="12.3" rx="1.5" ry="2" fill="#2c2140"/></svg>`;
+const ICON_SMP = `<svg viewBox="0 0 24 24" width="23" height="23"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#3ed98a" stroke-width="2.2"/><circle cx="12" cy="12" r="5" fill="#163d2c"/></svg>`;
+const ICON_SWORD = `<svg viewBox="0 0 24 24" width="23" height="23"><g transform="rotate(45 12 12)"><rect x="11" y="1.5" width="2" height="10.5" rx="1" fill="#7fc4ff" stroke="#3a6fd8" stroke-width="0.4"/><rect x="8.3" y="11.3" width="7.4" height="2" rx="0.8" fill="#cfa64a"/><rect x="11" y="13.3" width="2" height="6" rx="1" fill="#6b4423"/><circle cx="12" cy="20.2" r="1.3" fill="#cfa64a"/></g></svg>`;
+const ICON_AXE = `<svg viewBox="0 0 24 24" width="23" height="23"><g transform="rotate(-45 12 12)"><rect x="11" y="3" width="2" height="17" rx="1" fill="#6b4423"/><path d="M12 1c4 .3 7 3 7.3 6.6-2.6 1.6-6.7.7-7.3-2Z" fill="#7fc4ff" stroke="#3a6fd8" stroke-width="0.4" stroke-linejoin="round"/></g></svg>`;
+const ICON_MACE = `<svg viewBox="0 0 24 24" width="23" height="23"><rect x="10.4" y="10.5" width="3.2" height="11" rx="1.4" fill="#aab4c4"/><circle cx="12" cy="7.5" r="5" fill="none" stroke="#cfd6e0" stroke-width="1.8"/><rect x="11" y="0.8" width="2" height="2.6" fill="#cfd6e0"/><rect x="11" y="11.6" width="2" height="2.6" fill="#cfd6e0"/><rect x="4.3" y="6.5" width="2.6" height="2" fill="#cfd6e0"/><rect x="17.1" y="6.5" width="2.6" height="2" fill="#cfd6e0"/></svg>`;
+const CAT_ICONS = {Vanilla:ICON_VANILLA, UHC:ICON_UHC, Pot:ICON_POT, NethOP:ICON_NETHOP, SMP:ICON_SMP, Sword:ICON_SWORD, Axe:ICON_AXE, Mace:ICON_MACE};
+const STEVE_SKIN = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABlElEQVR4nO2aMWsCMRiG74qTIAVx6CBC6VIKDg5OnboV7Cp2sLj0Bzg4uDjpIOhPcNOldCsV+ge6ttChWxFEoYN0Kbi2U4WcXL6TxL6EvM/2ES735r3cl+9yCQOBq9Lxj669XjnXXn/dm4TSPZAcoAWgoQFoAWhoAFoAGhqAFoAmlNb5ffP4OoPWCSlbHUULosn02VbXe2VjQNwApErPlYHGkSgH1LrjoNYdx8Yuk8iAcnWgjV0mkQGt07fgrnMTG7tM4iS4+Fwpcf4oZ10Mgo0BUjKTBuxqMtxag0/Oqtq64OP9XrtuZ9tto7riq9/X9j+8vdT23xo97VRXeF8J0gC0ADRh9J1PZ9Rkt/5Ws3+0fXlxaCQgXSho25svD0ocTcbS6iTtSXo/A6x9DP0hPdH1fG77lkZ4PwNoAFoAGhqAFoCGBqAFoKEBaAGEEEIIIYQQQggh/431M3qm5wts//+X8H5HiAagBaAxfp9Mzxc0ijMltv3/X8L7GUAD0ALQ0AC0ADQ0AC0ADQ1AC0BDA9AC0PwCZ8dV6Yx6vCMAAAAASUVORK5CYII=";
+const TIER_POINTS = {
+  "LT5":1, "HT5":2, "LT4":3, "HT4":4, "LT3":6, "HT3":10, "LT2":20, "HT2":30, "LT1":45, "HT1":60, "Yo'q":0
+};
+
+let currentTab = "Overall";
+let players = PLAYERS;
+let steveHeadThumb = null;
+let currentProfileId = null;
+
+/* ---------------- TABS ---------------- */
+function buildTabs(){
+  const tabsEl = document.getElementById('tabs');
+  const all = [{name:"Overall", icon:"🏆"}, ...CATEGORIES.map(c=>({name:c, icon:CAT_ICONS[c]}))];
+  tabsEl.innerHTML = all.map(t => `
+    <div class="tab ${t.name===currentTab?'active':''}" onclick="selectTab('${t.name}')">
+      <div class="ic">${t.icon}</div>
+      <span>${t.name}</span>
+    </div>`).join('');
+}
+function selectTab(name){
+  currentTab = name;
+  buildTabs();
+  render();
+}
+
+/* ---------------- SCORING ---------------- */
+function overallScore(p){
+  return CATEGORIES.reduce((s,c)=> s + (TIER_POINTS[p.tiers[c]]||0), 0);
+}
+function categoryScore(p,cat){
+  return TIER_POINTS[p.tiers[cat]]||0;
+}
+
+/* ---------------- HEAD THUMBNAIL ---------------- */
+function generateHeadThumb(skinSrc){
+  return new Promise((resolve)=>{
+    if(!skinSrc){ resolve(null); return; }
+    const img = new Image();
+    if(!skinSrc.startsWith('data:')) img.crossOrigin = "anonymous";
+    img.onload = ()=>{
+      try{
+        const scale = img.width / 64;
+        const canvas = document.createElement('canvas');
+        canvas.width = 64; canvas.height = 64;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, 8*scale, 8*scale, 8*scale, 8*scale, 0,0,64,64);
+        if(img.height >= 32*scale){
+          ctx.drawImage(img, 40*scale, 8*scale, 8*scale, 8*scale, 0,0,64,64);
+        }
+        resolve(canvas.toDataURL());
+      }catch(e){ resolve(null); }
+    };
+    img.onerror = ()=> resolve(null);
+    img.src = skinSrc;
+  });
+}
+
+async function prepareHeadThumbs(){
+  steveHeadThumb = await generateHeadThumb(STEVE_SKIN);
+  for(const p of players){
+    if(p.headOnly){
+      p.headThumb = p.headOnly; // directly use the provided avatar image
+    } else {
+      p.headThumb = (await generateHeadThumb(p.skin || STEVE_SKIN)) || steveHeadThumb;
+    }
+  }
+  render();
+}
+
+/* ---------------- RENDER LIST ---------------- */
+function tierNum(tierStr){
+  if(!tierStr || tierStr==="Yo'q") return 0;
+  const n = parseInt(tierStr.replace(/[A-Z]/g,''));
+  return n || 0;
+}
+function isHT(tierStr){ return tierStr && tierStr.startsWith('H'); }
+
+function render(){
+  const container = document.getElementById('listContainer');
+  let list = players.slice();
+  const q = (document.getElementById('searchInput').value||"").toLowerCase().trim();
+
+  if(currentTab === "Overall"){
+    list = list.filter(p => overallScore(p) > 0);
+    list.sort((a,b)=> overallScore(b) - overallScore(a));
+    if(q) list = list.filter(p=>p.name.toLowerCase().includes(q));
+
+    if(list.length===0){
+      container.innerHTML = emptyHtml(); return;
+    }
+    container.innerHTML = `<div class="row-head"><div></div><div>O'YINCHI</div><div>REGION</div><div style="text-align:right">TIERLAR</div></div>` +
+      list.map((p,i)=>{
+        const rankClass = i===0?'r1':i===1?'r2':i===2?'r3':'other';
+        const score = overallScore(p);
+        const badge = (p.badge && p.badge.length > 0) ? p.badge : badgeLabel(score);
+        const tiersHtml = CATEGORIES.filter(c=>p.tiers[c] && p.tiers[c]!=="Yo'q").map(c=>tierBadge(c,p.tiers[c],p)).join('');
+        return `<div class="row" onclick="openProfile('${p.id}')">
+          <div class="rank-cell"><div class="rank ${rankClass}">${i+1}.</div></div>
+          <div class="player">
+            <div class="skinhead"><img src="${p.headThumb || steveHeadThumb || ''}" onerror="this.style.display='none'"></div>
+            <div>
+              <div class="pname">${escapeHtml(p.name)}</div>
+              <div class="pmeta"><span class="diamond">◆</span> ${badge} <span class="points">(${score} ball)</span></div>
+            </div>
+          </div>
+          <div><span class="region">${escapeHtml(p.region)}</span></div>
+          <div class="tiers">${tiersHtml}</div>
+        </div>`;
+      }).join('');
+  } else {
+    // GAMEMODE VIEW — tier columns
+    list = list.filter(p => p.tiers[currentTab] && p.tiers[currentTab]!=="Yo'q");
+    if(q) list = list.filter(p=>p.name.toLowerCase().includes(q));
+
+    if(list.length===0){
+      container.innerHTML = emptyHtml(); return;
+    }
+
+    // Group into 5 tiers (T1=best, T5=lowest)
+    const cols = {1:[],2:[],3:[],4:[],5:[]};
+    list.forEach(p=>{
+      const t = tierNum(p.tiers[currentTab]);
+      if(t>=1&&t<=5) cols[t].push(p);
+    });
+    // Sort within each tier: HT first, then by name
+    for(let t=1;t<=5;t++){
+      cols[t].sort((a,b)=>{
+        const aHT = isHT(a.tiers[currentTab]) ? 1 : 0;
+        const bHT = isHT(b.tiers[currentTab]) ? 1 : 0;
+        return bHT - aHT || a.name.localeCompare(b.name);
+      });
+    }
+
+    const tierLabels = ['Tier 1','Tier 2','Tier 3','Tier 4','Tier 5'];
+    const tierColors = [
+      {bg:'#2a2200',border:'#6b5420',title:'#e0a934'},
+      {bg:'#1e1e1e',border:'#555',title:'#cfd6e0'},
+      {bg:'#271800',border:'#7a4a1e',title:'#c08552'},
+      {bg:'#14191f',border:'#2c3a4a',title:'#9aa6b8'},
+      {bg:'#111418',border:'#222c38',title:'#7c879c'},
+    ];
+    const trophies = ['🏆','🏆','🏆','',''];
+
+    container.innerHTML = `<div class="tier-columns">` +
+      [1,2,3,4,5].map((t,i)=>{
+        const c = tierColors[i];
+        const rows = cols[t].map(p=>{
+          const ht = isHT(p.tiers[currentTab]);
+          return `<div class="tc-row ${ht?'tc-ht':'tc-lt'}" onclick="openProfile('${p.id}')">
+            <img class="tc-img" src="${p.headThumb||steveHeadThumb||''}" onerror="this.style.display='none'">
+            <span class="tc-name">${escapeHtml(p.name)}</span>
+            <span class="tc-chevron">${ht?'<svg width="14" height="20" viewBox="0 0 14 20" fill="none"><polyline points="2,12 7,7 12,12" stroke="#8a9bb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="2,18 7,13 12,18" stroke="#8a9bb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><polyline points="2,10 7,4 12,10" stroke="#5a6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</span>
+          </div>`;
+        }).join('') || `<div class="tc-empty">—</div>`;
+        return `<div class="tc-col" style="background:${c.bg};border-color:${c.border}">
+          <div class="tc-head" style="color:${c.title};border-color:${c.border}">${trophies[i]} ${tierLabels[i]}</div>
+          ${rows}
+        </div>`;
+      }).join('') + `</div>`;
+  }
+}
+
+function emptyHtml(){
+  return `<div class="empty"><div class="big">🗒️</div><h3>Hali o'yinchilar yo'q</h3><p>Bu bo'limda hozircha hech kim reytingda emas.</p></div>`;
+}
+
+function badgeLabel(score){
+  if(score>=400) return "Combat Grandmaster"
+  if(score>=300) return "Combat Master";
+  if(score>=180) return "Combat Ace";
+  if(score>=90) return "Combat Specialist";
+  if(score>=40) return "Combat Novak";
+  if(score>0) return "Rookie";
+  return "—";
+}
+
+function tierBadge(cat, tier, p){
+  if(!tier || tier==="Yo'q") return "";
+  const customLabel = (p && p.badge) ? `${p.badge} = ${TIER_POINTS[tier]} ball` : `${tier} = ${TIER_POINTS[tier]} ball`;
+  const encodedLabel = encodeURIComponent(customLabel);
+  return `<div class="tierbadge" onclick="showTierPoints(event,decodeURIComponent('${encodedLabel}'))" title="${customLabel}">
+    <div class="ico">${CAT_ICONS[cat]||"●"}</div>
+    <div class="lbl ${tier.startsWith('H')?'H'+tier.slice(1):tier}">${tier}</div>
+  </div>`;
+}
+
+function showTierPoints(e, label){
+  if(e) e.stopPropagation();
+  showToast(label);
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+document.getElementById('searchInput').addEventListener('input', render);
+
+/* ---------------- MODALS ---------------- */
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+function openInfo(){ document.getElementById('infoOverlay').style.display='flex'; }
+
+/* ---------------- PROFILE VIEW ---------------- */
+function openProfile(id){
+  const p = players.find(x=>x.id===id);
+  if(!p) return;
+  currentProfileId = id;
+
+  document.getElementById('profAvatarImg').src = p.headThumb || steveHeadThumb || STEVE_SKIN;
+  document.getElementById('profName').textContent = p.name;
+
+  const score = overallScore(p);
+  document.getElementById('profBadge').innerHTML = `◆ ${(p.badge && p.badge.length > 0) ? p.badge : badgeLabel(score)}`;
+  document.getElementById('profRegion').textContent = p.region || "Noma'lum";
+  document.getElementById('profNameMC').href = `https://namemc.com/search?q=${encodeURIComponent(p.name)}`;
+
+  const ranked = players.filter(pl=>overallScore(pl)>0).sort((a,b)=>overallScore(b)-overallScore(a));
+  const rankIdx = ranked.findIndex(pl=>pl.id===p.id);
+  const rankNum = rankIdx>=0 ? rankIdx+1 : '-';
+
+  document.getElementById('profPositionRow').innerHTML = `
+    <div class="rnk">${rankNum}.</div>
+    <div class="pinfo">🏆 OVERALL <span class="pts">(${score} points)</span></div>
+  `;
+
+  document.getElementById('profTiers').innerHTML = CATEGORIES
+    .filter(c=>p.tiers[c] && p.tiers[c]!=="Yo'q")
+    .map(c=>tierBadge(c,p.tiers[c],p)).join('') || `<div style="color:var(--muted);font-size:13px;">Tier belgilanmagan</div>`;
+
+  document.getElementById('profileOverlay').style.display='flex';
+}
+
+/* ---------------- TOAST ---------------- */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ---------------- INIT ---------------- */
+buildTabs();
+prepareHeadThumbs();
+</script>
+</body>
+</html>
